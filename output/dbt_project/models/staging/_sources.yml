@@ -1,0 +1,100 @@
+version: 2
+sources:
+- name: raw
+  schema: raw
+  tables:
+  - name: raw_customers
+    columns:
+    - name: id
+      data_type: VARCHAR
+      data_tests:
+      - unique
+      - not_null
+    - name: name
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+  - name: raw_items
+    columns:
+    - name: id
+      data_type: VARCHAR
+      data_tests:
+      - unique
+      - not_null
+    - name: order_id
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: sku
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+  - name: raw_orders
+    columns:
+    - name: id
+      data_type: VARCHAR
+      data_tests:
+      - unique
+      - not_null
+    - name: customer
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: ordered_at
+      data_type: TIMESTAMP
+    - name: store_id
+      data_type: VARCHAR
+    - name: subtotal
+      data_type: DECIMAL(15,0)
+    - name: tax_paid
+      data_type: DECIMAL(15,0)
+    - name: order_total
+      data_type: DECIMAL(12,2)
+  - name: raw_products
+    columns:
+    - name: sku
+      data_type: VARCHAR
+      data_tests:
+      - unique
+      - not_null
+    - name: name
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: type
+      data_type: VARCHAR
+    - name: price
+      data_type: DECIMAL(15,0)
+    - name: description
+      data_type: VARCHAR
+  - name: raw_stores
+    columns:
+    - name: id
+      data_type: VARCHAR
+      data_tests:
+      - unique
+      - not_null
+    - name: name
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: opened_at
+      data_type: TIMESTAMP
+    - name: tax_rate
+      data_type: DECIMAL(6,4)
+  - name: raw_supplies
+    columns:
+    - name: id
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: name
+      data_type: VARCHAR
+      data_tests:
+      - not_null
+    - name: cost
+      data_type: DECIMAL(15,0)
+    - name: perishable
+      data_type: VARCHAR
+    - name: sku
+      data_type: VARCHAR

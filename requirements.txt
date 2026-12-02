@@ -1,0 +1,6 @@
+# Python >= 3.10 (tested on 3.13.17). See README "How to run".
+dbt-duckdb>=1.10
+duckdb>=1.1
+sqlglot>=30
+pyyaml>=6
+pytest>=8

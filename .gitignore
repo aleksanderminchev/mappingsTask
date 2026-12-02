@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cloned dbt reference projects (read-only, not part of this repo)
+reference/
+
+# dbt / DuckDB run artefacts (data never belongs in this repo)
+*.duckdb
+*.duckdb.wal
+logs/
+dbt_packages/
+work/

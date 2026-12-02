@@ -1,0 +1,106 @@
+version: 2
+models:
+- name: stg_customers
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_CUSTOMERS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: customer_id
+    data_type: VARCHAR
+  - name: customer_name
+    data_type: VARCHAR
+- name: stg_locations
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_LOCATIONS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: location_id
+    data_type: VARCHAR
+  - name: location_name
+    data_type: VARCHAR
+  - name: opened_date
+    data_type: TIMESTAMP
+  - name: tax_rate
+    data_type: DECIMAL(6,4)
+  - name: region
+    data_type: VARCHAR
+- name: stg_orders
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_ORDERS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_id
+    data_type: VARCHAR
+  - name: customer_id
+    data_type: VARCHAR
+  - name: location_id
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: subtotal_cents
+    data_type: DECIMAL(15,0)
+  - name: tax_paid_cents
+    data_type: DECIMAL(15,0)
+  - name: order_total_cents
+    data_type: DECIMAL(12,2)
+  - name: subtotal
+    data_type: DECIMAL(15,0)
+  - name: tax_paid
+    data_type: DECIMAL(15,0)
+  - name: order_total
+    data_type: DECIMAL(12,2)
+- name: stg_order_items
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_ORDER_ITEMS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_item_id
+    data_type: VARCHAR
+  - name: order_id
+    data_type: VARCHAR
+  - name: product_id
+    data_type: VARCHAR
+- name: stg_products
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_PRODUCTS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: product_id
+    data_type: VARCHAR
+  - name: product_name
+    data_type: VARCHAR
+  - name: product_type
+    data_type: VARCHAR
+  - name: product_price_cents
+    data_type: DECIMAL(15,0)
+  - name: product_price
+    data_type: DECIMAL(12,2)
+  - name: product_description
+    data_type: VARCHAR
+  - name: is_food_item
+    data_type: DECIMAL(1,0)
+  - name: is_drink_item
+    data_type: DECIMAL(1,0)
+- name: stg_supplies
+  description: Converted from PowerCenter mapping m_FL_JS_STAGING_FULL, target STG_SUPPLIES.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: supply_id
+    data_type: VARCHAR
+  - name: supply_name
+    data_type: VARCHAR
+  - name: supply_cost_cents
+    data_type: DECIMAL(12,2)
+  - name: supply_cost
+    data_type: DECIMAL(12,2)
+  - name: is_perishable
+    data_type: DECIMAL(1,0)
+  - name: product_id
+    data_type: VARCHAR

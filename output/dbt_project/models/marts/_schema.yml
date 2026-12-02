@@ -1,0 +1,324 @@
+version: 2
+models:
+- name: customer_360
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_ENRICHED, target CUSTOMER_360.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: customer_id
+    data_type: VARCHAR
+  - name: customer_name
+    data_type: VARCHAR
+  - name: count_lifetime_orders
+    data_type: DECIMAL(15,0)
+  - name: first_ordered_at
+    data_type: TIMESTAMP
+  - name: last_ordered_at
+    data_type: TIMESTAMP
+  - name: lifetime_spend_pretax
+    data_type: DECIMAL(12,2)
+  - name: lifetime_tax_paid
+    data_type: DECIMAL(12,2)
+  - name: lifetime_spend
+    data_type: DECIMAL(12,2)
+  - name: lifetime_cogs
+    data_type: DECIMAL(12,2)
+  - name: lifetime_gross_profit
+    data_type: DECIMAL(12,2)
+  - name: avg_order_value
+    data_type: DECIMAL(12,2)
+  - name: high_value_orders
+    data_type: DECIMAL(15,0)
+  - name: customer_type
+    data_type: VARCHAR
+  - name: recency_days
+    data_type: DECIMAL(15,0)
+  - name: r_score
+    data_type: DECIMAL(1,0)
+  - name: f_score
+    data_type: DECIMAL(1,0)
+  - name: m_score
+    data_type: DECIMAL(1,0)
+  - name: rfm_score
+    data_type: DECIMAL(15,0)
+  - name: rfm_segment
+    data_type: VARCHAR
+- name: order_financials
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_ENRICHED, target ORDER_FINANCIALS1. 1 UNSUPPORTED item(s),
+    see the model header.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_id
+    data_type: VARCHAR
+  - name: customer_id
+    data_type: VARCHAR
+  - name: location_id
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: order_subtotal
+    data_type: DECIMAL(12,2)
+  - name: order_tax_paid
+    data_type: DECIMAL(12,2)
+  - name: order_total
+    data_type: DECIMAL(12,2)
+  - name: item_lines
+    data_type: DECIMAL(15,0)
+  - name: item_revenue
+    data_type: DECIMAL(12,2)
+  - name: order_cogs
+    data_type: DECIMAL(12,2)
+  - name: order_gross_profit
+    data_type: DECIMAL(12,2)
+  - name: order_gross_margin_pct
+    data_type: DECIMAL(10,4)
+  - name: effective_tax_rate
+    data_type: DECIMAL(10,4)
+  - name: food_item_lines
+    data_type: DECIMAL(15,0)
+  - name: drink_item_lines
+    data_type: DECIMAL(15,0)
+  - name: food_share_of_lines
+    data_type: DECIMAL(10,4)
+  - name: drink_share_of_lines
+    data_type: DECIMAL(10,4)
+  - name: customer_order_number
+    data_type: DECIMAL(15,0)
+  - name: order_value_band
+    data_type: VARCHAR
+- name: order_item_enriched
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_ENRICHED, target ORDER_ITEM_ENRICHED.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_item_id
+    data_type: VARCHAR
+  - name: order_id
+    data_type: VARCHAR
+  - name: product_id
+    data_type: VARCHAR
+  - name: customer_id
+    data_type: VARCHAR
+  - name: customer_name
+    data_type: VARCHAR
+  - name: location_id
+    data_type: VARCHAR
+  - name: location_name
+    data_type: VARCHAR
+  - name: region
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: product_name
+    data_type: VARCHAR
+  - name: product_type
+    data_type: VARCHAR
+  - name: product_price
+    data_type: DECIMAL(12,2)
+  - name: is_food_item
+    data_type: DECIMAL(1,0)
+  - name: is_drink_item
+    data_type: DECIMAL(1,0)
+  - name: item_revenue
+    data_type: DECIMAL(12,2)
+  - name: item_cogs
+    data_type: DECIMAL(12,2)
+  - name: item_gross_profit
+    data_type: DECIMAL(12,2)
+  - name: item_gross_margin_pct
+    data_type: DECIMAL(10,4)
+  - name: item_tax_estimate
+    data_type: DECIMAL(12,2)
+  - name: item_total_estimate
+    data_type: DECIMAL(12,2)
+  - name: has_perishable_supply
+    data_type: DECIMAL(1,0)
+- name: product_daily_performance
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_ENRICHED, target PRODUCT_DAILY_PERFORMANCE.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: product_id
+    data_type: VARCHAR
+  - name: product_name
+    data_type: VARCHAR
+  - name: product_type
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: units_sold
+    data_type: DECIMAL(15,0)
+  - name: revenue
+    data_type: DECIMAL(12,2)
+  - name: cogs
+    data_type: DECIMAL(12,2)
+  - name: gross_profit
+    data_type: DECIMAL(12,2)
+  - name: margin_pct
+    data_type: DECIMAL(10,4)
+  - name: perishable_sales_flag
+    data_type: DECIMAL(1,0)
+- name: store_daily_kpis
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_ENRICHED, target STORE_DAILY_KPIS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: location_id
+    data_type: VARCHAR
+  - name: location_name
+    data_type: VARCHAR
+  - name: region
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: orders_count
+    data_type: DECIMAL(15,0)
+  - name: unique_customers
+    data_type: DECIMAL(15,0)
+  - name: revenue_total
+    data_type: DECIMAL(12,2)
+  - name: subtotal_total
+    data_type: DECIMAL(12,2)
+  - name: tax_total
+    data_type: DECIMAL(12,2)
+  - name: cogs_total
+    data_type: DECIMAL(12,2)
+  - name: gross_profit_total
+    data_type: DECIMAL(12,2)
+  - name: gross_margin_pct
+    data_type: DECIMAL(10,4)
+  - name: avg_order_value
+    data_type: DECIMAL(12,2)
+  - name: high_value_orders
+    data_type: DECIMAL(15,0)
+  - name: high_value_orders_pct
+    data_type: DECIMAL(10,4)
+- name: customers
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_CORE, target CUSTOMERS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: customer_id
+    data_type: VARCHAR
+  - name: customer_name
+    data_type: VARCHAR
+  - name: lifetime_orders
+    data_type: DECIMAL(15,0)
+  - name: first_order_date
+    data_type: TIMESTAMP
+  - name: last_order_date
+    data_type: TIMESTAMP
+  - name: lifetime_spend
+    data_type: DECIMAL(12,2)
+  - name: lifetime_spend_pretax
+    data_type: DECIMAL(12,2)
+  - name: lifetime_tax_paid
+    data_type: DECIMAL(12,2)
+  - name: customer_type
+    data_type: VARCHAR
+- name: orders
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_CORE, target ORDERS. 1 UNSUPPORTED item(s), see the model
+    header.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_id
+    data_type: VARCHAR
+  - name: customer_id
+    data_type: VARCHAR
+  - name: location_id
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: subtotal
+    data_type: DECIMAL(12,2)
+  - name: tax_paid
+    data_type: DECIMAL(12,2)
+  - name: order_total
+    data_type: DECIMAL(12,2)
+  - name: order_items_subtotal
+    data_type: DECIMAL(12,2)
+  - name: order_cost
+    data_type: DECIMAL(12,2)
+  - name: has_food_items
+    data_type: DECIMAL(1,0)
+  - name: has_drink_items
+    data_type: DECIMAL(1,0)
+  - name: customer_order_number
+    data_type: DECIMAL(15,0)
+- name: order_items
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_CORE, target ORDER_ITEMS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_item_id
+    data_type: VARCHAR
+  - name: order_id
+    data_type: VARCHAR
+  - name: product_id
+    data_type: VARCHAR
+  - name: ordered_at_day
+    data_type: TIMESTAMP
+  - name: product_name
+    data_type: VARCHAR
+  - name: product_type
+    data_type: VARCHAR
+  - name: product_price
+    data_type: DECIMAL(12,2)
+  - name: is_food_item
+    data_type: DECIMAL(1,0)
+  - name: is_drink_item
+    data_type: DECIMAL(1,0)
+  - name: supply_cost_per_product
+    data_type: DECIMAL(12,2)
+  - name: has_perishable_supply
+    data_type: DECIMAL(1,0)
+- name: products
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_CORE, target PRODUCTS.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: product_id
+    data_type: VARCHAR
+  - name: product_name
+    data_type: VARCHAR
+  - name: product_type
+    data_type: VARCHAR
+  - name: product_price_cents
+    data_type: DECIMAL(15,0)
+  - name: product_price
+    data_type: DECIMAL(12,2)
+  - name: product_description
+    data_type: VARCHAR
+  - name: is_food_item
+    data_type: DECIMAL(1,0)
+  - name: is_drink_item
+    data_type: DECIMAL(1,0)
+- name: supplies
+  description: Converted from PowerCenter mapping m_FL_JS_MARTS_CORE, target SUPPLIES.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: supply_id
+    data_type: VARCHAR
+  - name: supply_name
+    data_type: VARCHAR
+  - name: supply_cost_cents
+    data_type: DECIMAL(12,2)
+  - name: supply_cost
+    data_type: DECIMAL(12,2)
+  - name: is_perishable
+    data_type: DECIMAL(1,0)
+  - name: product_id
+    data_type: VARCHAR
